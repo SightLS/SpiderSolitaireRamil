@@ -6,6 +6,14 @@
   const SUITS = ['♠', '♥', '♦', '♣'];
   const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 
+  const CARD_IMAGE_BASE_PATH = 'card_images';
+  const RANK_IMAGE_NAMES = ['ace','2','3','4','5','6','7','8','9','10','jack','queen','king'];
+  const SUIT_IMAGE_INFO = {};
+  SUIT_IMAGE_INFO[SUITS[0]] = { folder: 'Spades', slug: 'spades' };
+  SUIT_IMAGE_INFO[SUITS[1]] = { folder: 'Hearts', slug: 'hearts' };
+  SUIT_IMAGE_INFO[SUITS[2]] = { folder: 'Clubs', slug: 'clubs' };
+  SUIT_IMAGE_INFO[SUITS[3]] = { folder: 'Diamonds', slug: 'diamonds' };
+
   const el = {
     columns: document.getElementById('columns'),
     stock: document.getElementById('stock'),
@@ -229,8 +237,10 @@
     node.style.height = CARD_H+'px';
     const img = document.createElement('img');
     img.draggable = false;
+    img.alt = card.faceUp ? cardLabel(card) : 'Card back';
     if (card.faceUp){
-      img.src = dataUri(svgFace(card));
+      const faceSrc = cardFaceSrc(card);
+      img.src = faceSrc || dataUri(svgFace(card));
       node.appendChild(img);
       node.addEventListener('pointerdown', onPointerDown);
     } else {
@@ -239,6 +249,13 @@
       node.addEventListener('click', onFaceDownClick);
     }
     return node;
+  }
+
+  function cardFaceSrc(card){
+    const info = SUIT_IMAGE_INFO[card.suit];
+    const rankName = RANK_IMAGE_NAMES[card.rank];
+    if (!info || !rankName) return null;
+    return `${CARD_IMAGE_BASE_PATH}/${info.folder}/${rankName}_${info.slug}.png`;
   }
 
   // --- SVG generation ---

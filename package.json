@@ -26,7 +26,8 @@
       "game.js",
       "main.js",
       "preload.js",
-      "package.json"
+      "package.json",
+      "card_images/**/*"
     ],
     "directories": { "output": "dist" },
     "electronVersion": "30.0.0",
