@@ -1,0 +1,35 @@
+{
+  "name": "pasyans-spider",
+  "version": "1.0.0",
+  "description": "Spider Solitaire (Пасьянс Паук) in plain JS/HTML/CSS with Electron shell",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "lint": "echo 'no linter configured'",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron-builder": "^26.0.12",
+    "electron-packager": "^17.1.2"
+  },
+  "build": {
+    "appId": "com.example.pasyansspider",
+    "productName": "Пасьянс Паук",
+    "files": [
+      "index.html",
+      "style.css",
+      "game.js",
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "directories": { "output": "dist" },
+    "electronVersion": "30.0.0",
+    "win": { "target": ["nsis", "zip"] }
+  }
+}

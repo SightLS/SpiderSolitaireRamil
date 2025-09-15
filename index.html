@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пасьянс Паук</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">Пасьянс Паук</div>
+      <div class="controls">
+        <label>
+          Сложность:
+          <select id="difficulty">
+            <option value="1">1 масть</option>
+            <option value="2">2 масти</option>
+            <option value="4">4 масти</option>
+          </select>
+        </label>
+        <button id="newGame">Новая игра</button>
+        <button id="deal">Раздать ряд</button>
+      </div>
+      <div class="status">
+        <span>Ходы: <b id="moves">0</b></span>
+        <span>Время: <b id="time">00:00</b></span>
+        <span>Собрано: <b id="completed">0</b>/8</span>
+      </div>
+    </header>
+
+    <main id="table">
+      <div id="stock" title="Остаток колоды"></div>
+      <div id="columns" class="columns"></div>
+      <div id="completedPiles" class="completed"></div>
+    </main>
+
+    <footer class="footer">
+      Подсказки: перетаскивайте последовательности одной масти. Ряд можно раздать, когда нет пустых столбцов.
+    </footer>
+
+    <script src="game.js"></script>
+  </body>
+  </html>
+
